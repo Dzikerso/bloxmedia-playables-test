@@ -94,7 +94,7 @@
   function persist() {
     if (!loadOK) { saveDirty = true; if (IN_YT && YT.game && YT.game.loadData) fetchCloudSave(); return; }
     saveDirty = false;
-    var str = JSON.stringify(save);
+    var str = JSON.stringify(Object.assign({}, save, { dbg: window.__LOG }));
     if (IN_YT && YT.game && YT.game.saveData) {
       try { YT.game.saveData(str).then(function () {}, logWarn); } catch (e) { logWarn(); }
     } else {
