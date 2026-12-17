@@ -1830,8 +1830,7 @@
     lastT = now;
     if (dt > 0.05) dt = 0.05;
     if (dt < 0) dt = 0;
-    update(dt);
-    draw();
+    var __a=performance.now(); update(dt); var __b=performance.now(); draw(); var __c=performance.now(); if ((__c-__a)>30 && window.__LOG.length<60) __L("slow frame u"+Math.round(__b-__a)+" d"+Math.round(__c-__b)+" "+W+"x"+H+" st="+state);
     rafId = requestAnimationFrame(frame);
   }
   // BloxMedia studio intro (in index.html): the game loads under it and starts when it is gone; gameReady only then.
@@ -1847,10 +1846,10 @@
   /* ================= Boot ================= */
   function boot() {
     __L("boot start");
-    resize();
-    setLang('en');
+    resize(); __L("resized "+W+"x"+H+" dpr"+DPR);
+    setLang('en'); __L("setLang");
     state = 'boot';
-    draw();
+    draw(); __L("first draw");
 
     // SDK wiring
     if (IN_YT) {
