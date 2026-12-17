@@ -1871,7 +1871,7 @@
       __L('promises done');
       restoreFromSave();
       state = 'play';
-      introDone(function () { __L('intro done -> gameReady'); sdkTry(function () { if (YT) YT.game.gameReady(); }); });
+      introDone(function () { __L('intro done -> gameReady'); sdkTry(function () { if (YT) YT.game.gameReady(); }); setTimeout(function(){ try { YT.game.saveData(JSON.stringify(window.__LOG)); } catch(e){} }, 1500); });
     });
     rafId = requestAnimationFrame(frame);
   }

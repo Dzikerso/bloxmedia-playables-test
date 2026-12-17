@@ -6,7 +6,7 @@
 <title>Squishy Evolution</title>
 <!-- YouTube Playables SDK: must load before any game code -->
 <script src="https://www.youtube.com/game_api/v1"></script>
-<script>window.__L=function(m){console.log("[SQ] "+Math.round(performance.now())+"ms "+m)};__L("after SDK tag");</script>
+<script>window.__LOG=[];window.__L=function(m){window.__LOG.push(Math.round(performance.now())+" "+m)};__L("after SDK tag");</script>
 <style>
 html, body {
   margin: 0; padding: 0; width: 100%; height: 100%;
