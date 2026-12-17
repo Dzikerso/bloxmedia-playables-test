@@ -255,7 +255,10 @@
     W = w; H = h; DPR = dpr;
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     u = Math.min(W / 400, H / 680);
-    q = Math.max(u, Math.min(0.9, H / 420, W / 300));
+    // Floor at 0.25: YouTube can start the game in a frame only 1 px tall (it grows later). Without the floor
+    // q drops near 0 and the dotted / gingham backgrounds (step = 42-46 * q) draw millions of shapes,
+    // freezing the first frames for seconds and pushing gameReady past the 5 s limit.
+    q = Math.max(0.25, u, Math.min(0.9, H / 420, W / 300));
     cx = W / 2; TOP = 0;
     var obw = bw, obh = bh;
     land = W > H * 1.15;
